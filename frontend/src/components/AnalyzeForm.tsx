@@ -52,8 +52,8 @@ export function AnalyzeForm({
       onScreenshotChange(null);
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      setFileError("Screenshot exceeds the 5 MB upload limit.");
+    if (file.size > 4 * 1024 * 1024) {
+      setFileError("Screenshot exceeds the 4 MB upload limit.");
       onScreenshotChange(null);
       return;
     }
@@ -159,7 +159,7 @@ export function AnalyzeForm({
         {/* Screenshot Upload */}
         <div>
           <span className="mb-1.5 block text-xs font-semibold text-slate-800">
-            Screenshot Upload (Optional — PNG, JPEG, WEBP up to 5 MB)
+            Screenshot Upload (Optional — PNG, JPEG, WEBP up to 4 MB)
           </span>
           {!screenshot ? (
             <div

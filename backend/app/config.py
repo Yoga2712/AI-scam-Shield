@@ -25,9 +25,12 @@ class Settings:
     rate_limit_window_seconds: int = int(os.getenv("RATE_LIMIT_WINDOW_SECONDS", "60"))
     max_message_length: int = int(os.getenv("MAX_MESSAGE_LENGTH", "10000"))
     max_url_length: int = int(os.getenv("MAX_URL_LENGTH", "2048"))
-    max_image_bytes: int = int(os.getenv("MAX_IMAGE_BYTES", str(5 * 1024 * 1024)))
+    max_image_bytes: int = int(os.getenv("MAX_IMAGE_BYTES", str(4 * 1024 * 1024)))
     max_image_pixels: int = int(os.getenv("MAX_IMAGE_PIXELS", "25000000"))
-    trust_proxy_headers: bool = os.getenv("TRUST_PROXY_HEADERS", "false").lower() == "true"
+    trust_proxy_headers: bool = (
+        os.getenv("TRUST_PROXY_HEADERS", "true" if os.getenv("VERCEL") == "1" else "false").lower()
+        == "true"
+    )
     gemini_api_key: str | None = os.getenv("GEMINI_API_KEY") or None
 
 
